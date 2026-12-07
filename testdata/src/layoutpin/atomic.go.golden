@@ -36,7 +36,7 @@ type atomicArray struct { // want `reorder skipped: 64-bit atomic access at .*at
 }
 
 // A slice's elements live in their own allocation: no pin.
-type atomicSlice struct { // want `struct with 16 pointer bytes could be 8$`
+type atomicSlice struct { // want `struct with 16 pointer bytes could be 8 \(lowers GC scan-work estimate\)$`
 	atomicItems []uint64
 	atomicHead  int64
 	atomicY     bool
@@ -85,7 +85,7 @@ type atomicNestedArray struct { // want `reorder skipped: 64-bit atomic access a
 }
 
 // Behind a pointer the counter is its own allocation: no pin.
-type atomicViaPointer struct { // want `struct with 16 pointer bytes could be 8$`
+type atomicViaPointer struct { // want `struct with 16 pointer bytes could be 8 \(lowers GC scan-work estimate\)$`
 	atomicCP *atomicCounter
 	atomicH2 int64
 	atomicY2 bool

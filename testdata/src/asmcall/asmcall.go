@@ -35,21 +35,21 @@ var gState asmGlobal
 
 // Named only as another package's symbol (runtime·sameName), in a comment,
 // or by assembly under //go:build ignore: still reordered.
-type foreignArgs struct { // want `struct with 16 pointer bytes could be 8$`
+type foreignArgs struct { // want `struct with 16 pointer bytes could be 8 \(lowers GC scan-work estimate\)$`
 	fi uintptr
 	fp unsafe.Pointer
 }
 
 func sameName(a *foreignArgs) { _ = a }
 
-type commentArgs struct { // want `struct with 16 pointer bytes could be 8$`
+type commentArgs struct { // want `struct with 16 pointer bytes could be 8 \(lowers GC scan-work estimate\)$`
 	ci uintptr
 	cp unsafe.Pointer
 }
 
 func commented(a *commentArgs) { _ = a }
 
-type ignoredArgs struct { // want `struct with 16 pointer bytes could be 8$`
+type ignoredArgs struct { // want `struct with 16 pointer bytes could be 8 \(lowers GC scan-work estimate\)$`
 	ii uintptr
 	ip unsafe.Pointer
 }

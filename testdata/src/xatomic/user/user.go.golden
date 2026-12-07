@@ -44,7 +44,7 @@ type local struct {
 }
 
 // dep.Plain is never accessed atomically: reordered as usual.
-type Control struct { // want `struct with 16 pointer bytes could be 8$`
+type Control struct { // want `struct with 16 pointer bytes could be 8 \(lowers GC scan-work estimate\)$`
 	Name *string
 	P    dep.Plain
 }

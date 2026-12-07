@@ -294,7 +294,7 @@ func (cfg *analyzerConfig) run(pass *analysis.Pass) (any, error) {
 	// (vetGeneratedNote), so -generated_files can't rewrite one there; the
 	// partner prediction (declRewritable) must know that too, or an importer
 	// reorders its side of a conversion to a generated struct that stays.
-	generatedFiles := cfg.generatedFiles && !(fix && unitcheckerDriver())
+	generatedFiles := cfg.generatedFiles && (!fix || !unitcheckerDriver())
 	optInMode := cfg.optInMode
 	// Defensive clones: golangci-lint and other hosts may run analyzers in
 	// parallel while StringArrayFlag.Set could be appending concurrently.
@@ -1681,7 +1681,7 @@ func collectLayoutPins(inspect *inspector.Inspector, pass *analysis.Pass, sizes 
 	for _, name := range slices.Sorted(maps.Keys(other.asm)) {
 		i := slices.IndexFunc(other.asm[name], func(s asmStub) bool {
 			// As pinSignature: a push's exported operand may need no mirror.
-			return !selfLinked(pass.Pkg, s.link) && !(s.push && token.IsExported(name) && !s.imported && mirrorFree(s.link))
+			return !selfLinked(pass.Pkg, s.link) && (!s.push || !token.IsExported(name) || s.imported || !mirrorFree(s.link))
 		})
 		if i < 0 {
 			continue

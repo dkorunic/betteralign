@@ -19,7 +19,7 @@ type atomicConvB struct { // want `reorder skipped: 64-bit atomic access at .*at
 }
 
 // A slice element is its own allocation, converted or not.
-type atomicConvC struct { // want `struct with 16 pointer bytes could be 8$`
+type atomicConvC struct { // want `struct with 16 pointer bytes could be 8 \(lowers GC scan-work estimate\)$`
 	convItems []atomicConvNamed
 	convH     int64
 	convY     bool
@@ -32,7 +32,7 @@ func atomicConversions(a *atomicConvA, b *atomicConvB, c *atomicConvC, i int) {
 }
 
 // Not a conversion: what a function returns is out of sight.
-type atomicConvD struct { // want `struct with 16 pointer bytes could be 8$`
+type atomicConvD struct { // want `struct with 16 pointer bytes could be 8 \(lowers GC scan-work estimate\)$`
 	convPP *string
 	convI  int64
 	convZ  bool
@@ -41,7 +41,7 @@ type atomicConvD struct { // want `struct with 16 pointer bytes could be 8$`
 func convPtr(p *int64) *int64 { return p }
 
 // A function that only shares the naming of sync/atomic's pins nothing.
-type atomicLookalike struct { // want `struct with 16 pointer bytes could be 8$`
+type atomicLookalike struct { // want `struct with 16 pointer bytes could be 8 \(lowers GC scan-work estimate\)$`
 	lookP *string
 	lookN int64
 	lookZ bool

@@ -178,7 +178,9 @@ func assertRawFixesMatchGolden(t *testing.T, results []*analysistest.Result, pkg
 }
 
 // TestGreenTeaWording pins the Go 1.26+ scan-work framing of the pointer-bytes
-// diagnostic; the pre-1.26 "bytes saved" wording is covered by TestSuggestions.
+// diagnostic. Since x/tools v0.53.0 a GOPATH-mode fixture (no go.mod) reads as
+// the toolchain's Go version, so every testdata/src fixture gets this wording;
+// TestClassicWording covers the pre-1.26 one.
 // Skips on 32-bit arches, where the fixture's uintptr math no longer holds.
 func TestGreenTeaWording(t *testing.T) {
 	skipUnless64Bit(t)
@@ -188,6 +190,18 @@ func TestGreenTeaWording(t *testing.T) {
 	testdata := analysistest.TestData()
 	analyzer := NewTestAnalyzer()
 	analysistest.Run(t, testdata, analyzer, "greentea")
+}
+
+// TestClassicWording pins the pre-1.26 "bytes saved" pointer-bytes wording
+// end to end. testdata/classic is a module whose go.mod says go 1.25:
+// analysistest loads a directory holding a go.mod in module mode, so the
+// directive, not the toolchain, sets the package's Go version.
+func TestClassicWording(t *testing.T) {
+	skipUnless64Bit(t)
+	if runtime.GOARCH != "amd64" && runtime.GOARCH != "arm64" {
+		t.Skipf("pointer-bytes fixture assumes 64-bit word size, GOARCH=%s", runtime.GOARCH)
+	}
+	analysistest.Run(t, filepath.Join("testdata", "classic"), NewTestAnalyzer(), ".")
 }
 
 // TestGenericLayoutSuppressed pins that a struct whose layout depends on a type

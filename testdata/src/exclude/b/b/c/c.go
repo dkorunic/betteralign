@@ -1,6 +1,6 @@
 package c
 
-type C struct { // want "8 bytes saved: struct with 16 pointer bytes could be 8"
+type C struct { // want `struct with 16 pointer bytes could be 8 \(lowers GC scan-work estimate\)`
 	c int
 	s string
 }

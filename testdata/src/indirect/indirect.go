@@ -22,7 +22,7 @@ type ViaVar struct { // want `reorder skipped: 64-bit atomic access at .*indirec
 func (s *ViaVar) Inc() { p := &s.n; atomic.AddInt64(p, 1) }
 
 // Reassigned's variable is reassigned, so its first value is not followed.
-type Reassigned struct { // want `struct with 16 pointer bytes could be 8$`
+type Reassigned struct { // want `struct with 16 pointer bytes could be 8 \(lowers GC scan-work estimate\)$`
 	n int64
 	p *int
 	b byte
@@ -108,7 +108,7 @@ func bytesOf[T any](p *T) []byte {
 func PunnedBytes(p *Punned) []byte { return bytesOf(p) }
 
 // ReadOnly's forwarder only reads its parameter: no pin.
-type ReadOnly struct { // want `struct with 16 pointer bytes could be 8$`
+type ReadOnly struct { // want `struct with 16 pointer bytes could be 8 \(lowers GC scan-work estimate\)$`
 	n int64
 	p *int
 	b byte

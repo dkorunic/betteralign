@@ -2,7 +2,7 @@ package nested
 
 // finished is pinned by the positional literal below, so it keeps its
 // declared layout: 24 pointer bytes, none of them trailing.
-type finished struct { // want `struct with 24 pointer bytes could be 8; reorder skipped: positional composite literal`
+type finished struct { // want `struct with 24 pointer bytes could be 8 \(lowers GC scan-work estimate\); reorder skipped: positional composite literal`
 	a int64
 	b int64
 	p *int
